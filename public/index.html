@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Shooter 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="blocker">
+        <div id="instructions">
+            <span style="font-size:40px">Click to Play</span>
+            <br />
+            (W, A, S, D = Move, MOUSE = Look, CLICK = Shoot, B = Shop)
+        </div>
+    </div>
+
+    <div id="hud">
+        <div id="health-container">Health: <span id="health">100</span></div>
+        <div id="coins-container">Coins: <span id="coins">0</span></div>
+        <div id="weapon-container">Weapon: <span id="weapon">Pistol</span></div>
+    </div>
+
+    <div id="shop">
+        <h2>Weapon Shop</h2>
+        <div class="shop-item">
+            <span>Rifle (Damage: 10, Rapid Fire)</span>
+            <button onclick="buyWeapon('rifle')">Buy (100 Coins)</button>
+        </div>
+        <div class="shop-item">
+            <span>Shotgun (Damage: 15x5, Spread)</span>
+            <button onclick="buyWeapon('shotgun')">Buy (200 Coins)</button>
+        </div>
+        <div class="shop-item">
+            <span>Sniper (Damage: 100, Long Range)</span>
+            <button onclick="buyWeapon('sniper')">Buy (300 Coins)</button>
+        </div>
+        <p>Press 'B' to close</p>
+    </div>
+
+    <!-- Libraries -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Game Logic -->
+    <script src="game.js"></script>
+</body>
+</html>
