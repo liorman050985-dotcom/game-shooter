@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Outbreak Online</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <div id="hud">
+      <div class="stat">
+        <span>Health</span>
+        <strong id="healthValue">100</strong>
+      </div>
+      <div class="stat">
+        <span>Coins</span>
+        <strong id="coinValue">0</strong>
+      </div>
+      <div class="stat">
+        <span>Weapon</span>
+        <strong id="weaponValue">Pistol</strong>
+      </div>
+    </div>
+
+    <div id="crosshair"></div>
+
+    <div id="shop" class="hidden">
+      <div class="shop-content">
+        <h2>Armory</h2>
+        <div id="shopItems"></div>
+        <p class="shop-hint">Press B to close</p>
+      </div>
+    </div>
+
+    <div id="overlay">
+      <div class="overlay-content">
+        <h1>Outbreak Online</h1>
+        <p>WASD to move · Mouse to aim · Click to shoot · B opens shop</p>
+        <button id="enterBtn">Click to deploy</button>
+      </div>
+    </div>
+
+    <div id="messages"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+    <script src="game.js" defer></script>
+  </body>
+</html>
