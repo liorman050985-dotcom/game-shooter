@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #050608;
+  color: #f7f8fa;
+  overflow: hidden;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(8px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+.hud-item span {
+  opacity: 0.75;
+  margin-right: 0.2rem;
+}
+
+#notifications {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.notification {
+  padding: 0.5rem 0.8rem;
+  background: rgba(20, 20, 20, 0.75);
+  border-left: 3px solid #39ff88;
+  border-radius: 4px;
+  min-width: 200px;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(57, 255, 136, 0.3);
+}
+
+#shop {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, 90vw);
+  padding: 1.5rem;
+  background: rgba(10, 10, 14, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+}
+
+#shop h2 {
+  margin-bottom: 0.4rem;
+}
+
+#shop p {
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+#shop-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.shop-card {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.shop-card button {
+  margin-top: auto;
+  padding: 0.4rem 0.5rem;
+  background: #39ff88;
+  color: #08150b;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.shop-card button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shop-card button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.hidden {
+  display: none;
+}
+
+#help {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  max-width: 260px;
+}
+
+@media (max-width: 600px) {
+  #hud {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  #help {
+    left: 1rem;
+    right: auto;
+    max-width: 80vw;
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Co-op Zombie Outbreak</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="hud">
+      <div class="hud-item"><span>Health:</span> <strong id="hud-health">100</strong></div>
+      <div class="hud-item"><span>Coins:</span> <strong id="hud-coins">0</strong></div>
+      <div class="hud-item"><span>Weapon:</span> <strong id="hud-weapon">Pistol</strong></div>
+    </div>
+
+    <div id="notifications"></div>
+
+    <div id="shop" class="hidden">
+      <h2>Armory</h2>
+      <p>Earn coins by defeating zombies. Press <strong>B</strong> to close.</p>
+      <div id="shop-items"></div>
+    </div>
+
+    <div id="help">
+      <p>Click to lock cursor • WASD to move • Mouse to aim/shoot • B to open shop</p>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.min.js"></script>
+    <script src="/game.js"></script>
+  </body>
+</html>
