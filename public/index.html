@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Zombie Shooter - Multiplayer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-item">
+                <span class="hud-label">Health:</span>
+                <div class="health-bar">
+                    <div id="healthFill" class="health-fill"></div>
+                </div>
+                <span id="healthText" class="hud-value">100</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Coins:</span>
+                <span id="coinsText" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Weapon:</span>
+                <span id="weaponText" class="hud-value">Pistol</span>
+            </div>
+        </div>
+        
+        <!-- Shop UI -->
+        <div id="shop" class="hidden">
+            <div class="shop-content">
+                <h2>WEAPON SHOP</h2>
+                <p class="shop-instruction">Press B to close</p>
+                <div id="shopItems"></div>
+                <div class="shop-footer">
+                    <p>Your Coins: <span id="shopCoins">0</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div id="instructions">
+            <p><strong>WASD</strong> - Move | <strong>Mouse</strong> - Look/Shoot | <strong>B</strong> - Shop</p>
+        </div>
+        
+        <!-- Loading Screen -->
+        <div id="loading">
+            <h1>Loading...</h1>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
