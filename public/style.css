@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+}
+
+/* HUD */
+#hud {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #00ff00;
+    z-index: 100;
+    min-width: 250px;
+}
+
+.hud-item {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.hud-label {
+    font-weight: bold;
+    color: #00ff00;
+    margin-right: 10px;
+}
+
+.health-bar {
+    display: inline-block;
+    width: 150px;
+    height: 20px;
+    background: #333;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    overflow: hidden;
+    vertical-align: middle;
+    margin: 0 10px;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff0000, #00ff00);
+    transition: width 0.3s ease;
+}
+
+#coins {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.hud-hint {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.hud-hint strong {
+    color: #00ff00;
+}
+
+/* Crosshair */
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    pointer-events: none;
+}
+
+.crosshair-line {
+    background: rgba(255, 255, 255, 0.8);
+    position: absolute;
+}
+
+.crosshair-horizontal {
+    width: 20px;
+    height: 2px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.crosshair-vertical {
+    width: 2px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Shop */
+#shop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.shop-content {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 15px;
+    border: 3px solid #00ff00;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.shop-content h2 {
+    color: #00ff00;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 32px;
+}
+
+.shop-info {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+#shop-coins {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+#weapons-list {
+    display: grid;
+    gap: 15px;
+}
+
+.weapon-item {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.weapon-item:hover {
+    border-color: #00ff00;
+    transform: translateY(-2px);
+}
+
+.weapon-item.owned {
+    border-color: #ffd700;
+    background: #3a3a1a;
+}
+
+.weapon-info {
+    flex: 1;
+}
+
+.weapon-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ff00;
+    margin-bottom: 10px;
+}
+
+.weapon-item.owned .weapon-name {
+    color: #ffd700;
+}
+
+.weapon-stats {
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.weapon-stats div {
+    margin: 5px 0;
+}
+
+.weapon-action {
+    margin-left: 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-buy {
+    background: #00ff00;
+    color: #000;
+}
+
+.btn-buy:hover {
+    background: #00cc00;
+    transform: scale(1.05);
+}
+
+.btn-buy:disabled {
+    background: #555;
+    color: #888;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-equip {
+    background: #ffd700;
+    color: #000;
+}
+
+.btn-equip:hover {
+    background: #ffed4e;
+    transform: scale(1.05);
+}
+
+#close-shop {
+    background: #ff4444;
+    color: #fff;
+    width: 100%;
+    margin-top: 30px;
+}
+
+#close-shop:hover {
+    background: #cc0000;
+}
+
+/* Loading screen */
+#loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    cursor: pointer;
+}
+
+#loading h1 {
+    font-size: 64px;
+    color: #00ff00;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #00ff00;
+}
+
+#loading p {
+    font-size: 24px;
+    color: #fff;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-info {
+    margin-top: 50px;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid #00ff00;
+}
+
+.loading-info p {
+    font-size: 20px;
+    margin-bottom: 15px;
+    animation: none;
+}
+
+.loading-info ul {
+    list-style: none;
+}
+
+.loading-info li {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #aaa;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Game Over screen */
+#gameover {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1500;
+}
+
+.gameover-content {
+    text-align: center;
+    background: #1a1a1a;
+    padding: 60px;
+    border-radius: 15px;
+    border: 3px solid #ff0000;
+}
+
+.gameover-content h1 {
+    font-size: 64px;
+    color: #ff0000;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+.gameover-content p {
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+
+#respawn-btn {
+    background: #00ff00;
+    color: #000;
+    font-size: 20px;
+    padding: 15px 40px;
+}
+
+#respawn-btn:hover {
+    background: #00cc00;
+    transform: scale(1.1);
+}
+
+/* Hidden class */
+.hidden {
+    display: none !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00cc00;
+}

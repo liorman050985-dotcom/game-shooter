@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Zombie Shooter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <!-- Game container -->
+    <div id="game-container"></div>
+    
+    <!-- HUD -->
+    <div id="hud">
+        <div class="hud-item">
+            <span class="hud-label">Health:</span>
+            <div class="health-bar">
+                <div id="health-fill" class="health-fill"></div>
+            </div>
+            <span id="health-text">100/100</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">Coins:</span>
+            <span id="coins">0</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">Weapon:</span>
+            <span id="current-weapon">Pistol</span>
+        </div>
+        <div class="hud-hint">
+            Press <strong>B</strong> to open shop | <strong>WASD</strong> to move | <strong>Mouse</strong> to aim & shoot
+        </div>
+    </div>
+    
+    <!-- Crosshair -->
+    <div id="crosshair">
+        <div class="crosshair-line crosshair-horizontal"></div>
+        <div class="crosshair-line crosshair-vertical"></div>
+    </div>
+    
+    <!-- Shop UI -->
+    <div id="shop" class="hidden">
+        <div class="shop-content">
+            <h2>Weapon Shop</h2>
+            <p class="shop-info">Your coins: <span id="shop-coins">0</span></p>
+            <div id="weapons-list"></div>
+            <button id="close-shop" class="btn">Close Shop (Press B)</button>
+        </div>
+    </div>
+    
+    <!-- Loading screen -->
+    <div id="loading">
+        <h1>3D Zombie Shooter</h1>
+        <p>Click to start</p>
+        <div class="loading-info">
+            <p>Controls:</p>
+            <ul>
+                <li>WASD - Move</li>
+                <li>Mouse - Aim</li>
+                <li>Click - Shoot</li>
+                <li>B - Open Shop</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Game Over screen -->
+    <div id="gameover" class="hidden">
+        <div class="gameover-content">
+            <h1>Game Over</h1>
+            <p>You have been defeated!</p>
+            <button id="respawn-btn" class="btn">Respawn</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

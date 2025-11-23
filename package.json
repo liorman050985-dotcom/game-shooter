@@ -1,0 +1,16 @@
+{
+  "name": "3d-zombie-shooter",
+  "version": "1.0.0",
+  "description": "3D multiplayer zombie shooter with Three.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["game", "multiplayer", "3d", "zombies"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  }
+}
